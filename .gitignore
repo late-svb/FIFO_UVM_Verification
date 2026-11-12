@@ -1,0 +1,9 @@
+csrc/
+simv*
+*.fsdb
+*.vpd
+*.log
+ucli.key
+verdiLog/
+novas*
+*.daidir/
