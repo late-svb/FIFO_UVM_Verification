@@ -2,6 +2,11 @@
 
 8비트 × 4-depth 동기식 FIFO를 SystemVerilog로 설계하고, UVM 테스트벤치로 검증한 개인 프로젝트입니다. 제약 조건 기반 무작위 push/pop 시퀀스 4,000회를 수행했고, Scoreboard 비교 결과 **2,016건 Pass / 0건 Fail**, 기능 커버리지 **100%**를 달성했습니다.
 
+| 구분 | 내용 |
+| --- | --- |
+| 직접 설계 | FIFO RTL (`rtl/fifo.sv`) |
+| 수업 코드 재사용·응용 | UVM 테스트벤치 (`tb/tb_fifo_uvm.sv`) |
+
 > 📑 발표 자료: [Project_FIFO_UVM.pdf](docs/Project_FIFO_UVM.pdf)
 
 ## System Overview
@@ -140,7 +145,7 @@ verdi -ssf wave.fsdb &
 - Scoreboard 비교와 Coverage 측정을 함께 사용해 동작의 정확성과 검증 범위를 동시에 확인했습니다.
 - 개선 방향
   - 무작위 검증 외에 연속 쓰기/연속 읽기를 강제하는 시퀀스를 추가해 코너 케이스를 직접 검증
-  - 반복 횟수를 늘리는 대신 full 상태에서 pop 비중을 높이는 조건부 제약으로 더 적은 횟수에 커버리지 달성
+  - 현재 Scoreboard는 `rdata`만 비교하고 `full`/`empty`는 DUT의 출력을 그대로 사용하므로, 플래그가 잘못된 시점에 켜지는 오류(예: 3개에서 full)를 놓칠 수 있음. 참조 모델(Queue)에 쌓인 개수로 기대값(4개면 full, 0개면 empty)을 계산해 플래그도 비교하도록 확장
 
 ## 개발 환경
 
